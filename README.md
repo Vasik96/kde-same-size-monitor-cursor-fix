@@ -53,3 +53,8 @@ virtual input devices. It does not grant keyboard access.
     qdbus6 org.kde.KWin /KWin reconfigure
     sudo rm /etc/udev/rules.d/70-cursormap.rules /etc/modules-load.d/cursormap.conf
     rm -r ~/cursormap ~/.local/share/kwin/scripts/cursormap ~/.config/systemd/user/cursormap.service
+
+
+## License
+
+MIT
