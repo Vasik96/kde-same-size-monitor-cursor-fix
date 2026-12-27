@@ -4,7 +4,6 @@ cd "$(dirname "$(readlink -f "$0")")"
 
 sudo pacman -S --needed python-evdev python-dbus python-gobject
 
-install -Dm644 cursormap.py "$HOME/cursormap/cursormap.py"
 for f in metadata.json contents/code/main.js; do
     install -Dm644 "kwin/$f" "$HOME/.local/share/kwin/scripts/cursormap/$f"
 done
@@ -21,13 +20,14 @@ sudo udevadm trigger --subsystem-match=input --subsystem-match=misc
 sudo udevadm settle
 
 mkdir -p ~/.config/systemd/user
-cat > ~/.config/systemd/user/cursormap.service <<'EOF'
+# The service runs cursormap.py from this folder; rerun this script if you move it.
+cat > ~/.config/systemd/user/cursormap.service <<EOF
 [Unit]
 Description=Cursor height mapping between monitors
 PartOf=graphical-session.target
 
 [Service]
-ExecStart=/usr/bin/python3 %h/cursormap/cursormap.py
+ExecStart=/usr/bin/python3 "$PWD/cursormap.py"
 Restart=on-failure
 
 [Install]

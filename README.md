@@ -22,6 +22,9 @@ The installer is for Arch-based distros (tested setup: CachyOS). It needs sudo.
 
     bash install.sh
 
+The service runs `cursormap.py` from the cloned folder. If you move the folder,
+run `bash install.sh` again.
+
 Set **System Settings > Mouse & Touchpad > Screen Edges > Edge barrier** to 0
 and turn off **Corner barrier**.
 
@@ -52,8 +55,7 @@ virtual input devices. It does not grant keyboard access.
     kwriteconfig6 --file kwinrc --group Plugins --key cursormapEnabled false
     qdbus6 org.kde.KWin /KWin reconfigure
     sudo rm /etc/udev/rules.d/70-cursormap.rules /etc/modules-load.d/cursormap.conf
-    rm -r ~/cursormap ~/.local/share/kwin/scripts/cursormap ~/.config/systemd/user/cursormap.service
-
+    rm -r ~/.local/share/kwin/scripts/cursormap ~/.config/systemd/user/cursormap.service
 
 ## License
 
